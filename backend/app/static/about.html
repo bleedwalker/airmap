@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AirMap RF — о данных</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand__title">AirMap RF</div>
+      <div class="brand__subtitle">О данных и методике</div>
+    </div>
+    <nav class="nav">
+      <a href="/index.html" class="nav__link">Карта</a>
+      <a href="/ranking.html" class="nav__link">Рейтинг</a>
+      <a href="/about.html" class="nav__link nav__link--active">О данных</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="card">
+      <div class="card__header">
+        <div class="card__title">Источник данных</div>
+        <div class="card__hint">Открытые данные Росприроднадзора (форма № 2-ТП (воздух)), сведения за 2019–2020</div>
+      </div>
+      <p>
+        В приложении используется подготовленная сводная таблица по субъектам РФ за <b>2020</b> год:
+        для каждого региона суммированы выбросы по всем муниципальным образованиям.
+      </p>
+      <p class="small">
+        Важно: это данные о массе выбросов (тонны), а не прямые измерения концентраций в воздухе.
+        Поэтому «индекс» — индикатор нагрузки, а не медицинский диагноз.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card__header">
+        <div class="card__title">Как считается индекс</div>
+        <div class="card__hint">Нормализация 0–100</div>
+      </div>
+      <p>
+        Индекс рассчитывается из общего объёма выбросов по региону: минимальное значение в выборке получает 0,
+        максимальное — 100. Чем больше индекс, тем «грязнее» регион относительно других регионов.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card__header">
+        <div class="card__title">Карта регионов</div>
+        <div class="card__hint">SVG-карта субъектов РФ</div>
+      </div>
+      <p class="small">
+        Для визуализации используется SVG-карта России с границами регионов.
+      </p>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AirMap RF — рейтинг (2020)</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand__title">AirMap RF</div>
+      <div class="brand__subtitle">Рейтинг регионов по объёму выбросов (2020)</div>
+    </div>
+    <nav class="nav">
+      <a href="/index.html" class="nav__link">Карта</a>
+      <a href="/ranking.html" class="nav__link nav__link--active">Рейтинг</a>
+      <a href="/about.html" class="nav__link">О данных</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="card">
+      <div class="card__header">
+        <div class="card__title">Топ регионов</div>
+        <div class="card__hint">Нажми на строку — откроется карточка на карте</div>
+      </div>
+
+      <div class="tableTools">
+        <input id="filterInput" class="search__input" type="text" placeholder="Фильтр по названию" />
+      </div>
+
+      <div class="tableWrap">
+        <table class="table" id="rankingTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Регион</th>
+              <th>Выбросы, т</th>
+              <th>Индекс</th>
+              <th>Доминирует</th>
+              <th>Макс. муниципалитет</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        Показатели — по массе выбросов загрязняющих веществ (тонны) за 2020 год. Индекс 0–100: чем больше, тем выше нагрузка.
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/ranking.js"></script>
+</body>
+</html>

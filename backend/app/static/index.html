@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AirMap RF — карта выбросов (2020)</title>
+
+  <!-- важно: статика у тебя по /static -->
+  <!-- добавлен ?v=3 чтобы убрать кеш браузера при обновлениях статики -->
+  <link rel="stylesheet" href="/static/css/styles.css?v=3" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand__title">AirMap RF</div>
+      <div class="brand__subtitle">Индекс загрязнения атмосферы по регионам РФ (2020)</div>
+    </div>
+    <nav class="nav">
+      <a href="/" class="nav__link nav__link--active">Карта</a>
+      <a href="/static/ranking.html" class="nav__link">Рейтинг</a>
+      <a href="/static/about.html" class="nav__link">О данных</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="left">
+      <div class="card">
+        <div class="card__header">
+          <div class="card__title">Поиск региона</div>
+          <div class="card__hint">Живой поиск — начни вводить название</div>
+        </div>
+        <div class="search">
+          <input id="searchInput" class="search__input" type="text" placeholder="Например: Москва, Татарстан, Красноярский" autocomplete="off" />
+          <div id="searchDropdown" class="search__dropdown" hidden></div>
+        </div>
+      </div>
+
+      <div class="card" id="infoCard">
+        <div class="card__header">
+          <div class="card__title" id="regionTitle">Наведи на регион</div>
+          <div class="card__hint" id="regionRank">Чтобы увидеть подробности</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat__label">Всего выбросов (тонн)</div>
+            <div class="stat__value" id="emissionsValue">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Индекс (0–100)</div>
+            <div class="stat__value" id="indexValue">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Доминирующее вещество</div>
+            <div class="stat__value" id="dominantValue">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat__label">Макс. муниципалитет</div>
+            <div class="stat__value" id="topMunicipalityValue">—</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="health">
+          <div class="health__title" id="healthTitle">—</div>
+          <div class="health__text" id="healthText">—</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__header">
+          <div class="card__title">Легенда</div>
+          <div class="card__hint">Зелёный → чище, красный → грязнее</div>
+        </div>
+        <div class="legend">
+          <div class="legend__bar" id="legendBar"></div>
+          <div class="legend__labels">
+            <span>0</span>
+            <span>50</span>
+            <span>100</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="mapWrap">
+        <div id="map" class="map" aria-label="Карта РФ"></div>
+        <div id="tooltip" class="tooltip" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- важно: статика у тебя по /static -->
+  <script src="/static/js/app.js?v=3"></script>
+</body>
+</html>
